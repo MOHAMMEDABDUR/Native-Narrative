@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Native Narrative — AI Personalized Tourism &amp; Cultural Storytelling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <a href="#home" class="logo"><i class="fas fa-hiking"></i> Native Narrative</a>
+    <nav class="navbar">
+      <button id="nav-close" aria-label="Close navigation"><i class="fas fa-times"></i></button>
+      <a href="#home">Home</a>
+      <a href="#category">Adventures</a>
+      <a href="#recommender">Smart Finder</a>
+      <a href="#planner">AI Planner</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+      <a href="auth.html" id="nav-auth-link" class="nav-cta">Login / Signup</a>
+    </nav>
+    <div class="icons">
+      <button id="search-btn" aria-label="Search destinations"><i class="fas fa-search"></i></button>
+      <button id="menu-btn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- Live Search Overlay -->
+  <div class="search-form" id="search-overlay">
+    <button class="close-btn" id="close-search" aria-label="Close search"><i class="fas fa-times"></i></button>
+    <div class="search-box-wrap">
+      <i class="fas fa-search"></i>
+      <input type="search" id="search-box" placeholder="Search hidden gems, cities, culture, Hyderabad, Odisha...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="home" id="home">
+    <div class="hero-slide">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-sparkles"></i> AI-Powered Cultural Storytelling</div>
+        <span class="kicker">Never Stop</span>
+        <h1>Exploring</h1>
+        <p>Native Narrative blends personalized machine-learning recommendations, hidden local gems, rich cultural stories, and verified local guides for unforgettable mini-tours.</p>
+        <div class="hero-actions">
+          <a href="#recommender" class="btn btn-primary"><i class="fas fa-compass"></i> Find My Story</a>
+          <a href="#planner" class="btn"><i class="fas fa-route"></i> Plan 2–3 Hr Tour</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adventure Idea Section -->
+  <section class="category" id="category">
+    <div class="section-head">
+      <div class="section-eyebrow"><i class="fas fa-mountain-sun"></i> Experiences</div>
+      <h2 class="heading">Adventure Idea!</h2>
+      <p class="section-sub">Pair heritage storytelling walks with high-energy outdoor experiences across India.</p>
+    </div>
+    <div class="category-grid">
+      <article class="category-card">
+        <img src="images/category-1.jpg" alt="Bungee Jumping">
+        <h3>Bungee Jump</h3>
+        <p>Experience a thrilling leap from dramatic heights surrounded by valleys, secured by an elastic cord and certified instructors.</p>
+        <a href="#recommender" class="btn btn-sm">Explore Trails</a>
+      </article>
+      <article class="category-card">
+        <img src="images/category-2.jpg" alt="Zip Lines">
+        <h3>Zip Lines</h3>
+        <p>Glide across lush gorges and fort ramparts on high-tensile cables for unforgettable panoramic views.</p>
+        <a href="#recommender" class="btn btn-sm">Explore Trails</a>
+      </article>
+      <article class="category-card">
+        <img src="images/category-3.jpg" alt="Canoeing">
+        <h3>Canoeing</h3>
+        <p>Paddle quietly through serene lagoons and emerald backwaters with local boatmen who share coastal traditions.</p>
+        <a href="#recommender" class="btn btn-sm">Explore Trails</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Smart ML Recommendation Engine Section -->
+  <section class="recommender" id="recommender">
+    <div class="section-head">
+      <div class="section-eyebrow"><i class="fas fa-brain"></i> Hybrid ML Engine</div>
+      <h2 class="heading">Personalized Destination Finder</h2>
+      <p class="section-sub">Unlike generic popularity lists, Native Narrative uses TF-IDF + Cosine Similarity, GPS proximity, budget fit, and adaptive ratings to uncover hidden cultural gems tailored to you.</p>
+    </div>
+
+    <div class="rec-panel">
+      <div class="rec-grid">
+        <div class="field">
+          <label for="rec-query">What kind of story excites you?</label>
+          <input type="text" id="rec-query" placeholder="stepwells, coffee, forts...">
+        </div>
+        <div class="field">
+          <label for="rec-location">City or State (optional)</label>
+          <input type="text" id="rec-location" placeholder="Hyderabad, Odisha...">
+        </div>
+        <div class="field">
+          <label for="rec-budget">Budget</label>
+          <select id="rec-budget">
+            <option value="">Any Budget</option>
+            <option value="budget" selected>Budget (Under Rs 4,000)</option>
+            <option value="moderate">Moderate (Rs 4,000 – 10,000)</option>
+            <option value="luxury">Luxury (Rs 10,000+)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rec-travel-type">Travel Style</label>
+          <select id="rec-travel-type">
+            <option value="">Any Style</option>
+            <option value="cultural" selected>Cultural</option>
+            <option value="solo">Solo</option>
+            <option value="family">Family</option>
+            <option value="adventure">Adventure</option>
+            <option value="leisure">Leisure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rec-season">Best Season</label>
+          <select id="rec-season">
+            <option value="">Any Season</option>
+            <option value="winter">Winter</option>
+            <option value="summer">Summer</option>
+            <option value="monsoon">Monsoon</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0.8rem;"><label>Select Interests</label></div>
+      <div class="interest-chips" id="interest-chips">
+        <button type="button" class="chip active" data-interest="heritage"><i class="fas fa-landmark"></i> Heritage</button>
+        <button type="button" class="chip active" data-interest="culture"><i class="fas fa-masks-theater"></i> Culture</button>
+        <button type="button" class="chip" data-interest="nature"><i class="fas fa-leaf"></i> Nature</button>
+        <button type="button" class="chip" data-interest="adventure"><i class="fas fa-hiking"></i> Adventure</button>
+        <button type="button" class="chip" data-interest="food"><i class="fas fa-utensils"></i> Local Food</button>
+        <button type="button" class="chip" data-interest="beach"><i class="fas fa-water"></i> Beach</button>
+      </div>
+
+      <div class="rec-actions">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem;">
+          <label class="toggle-wrap">
+            <input type="checkbox" id="rec-hidden" checked>
+            Prioritize Hidden Cultural Gems
+          </label>
+          <button type="button" class="btn btn-sm" id="gps-btn"><i class="fas fa-location-crosshairs"></i> Use My GPS</button>
+          <span id="gps-status" style="font-size:1.25rem;color:#64748b;"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;">
+          <span class="formula-pill" id="rec-algo-meta">TF-IDF + Cosine Similarity</span>
+          <button type="button" class="btn btn-indigo" id="rec-submit-btn">
+            <i class="fas fa-sparkles"></i> Recommend Places
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-grid" id="rec-results"></div>
+  </section>
+
+  <!-- AI Mini Tour Planner Section -->
+  <section class="planner" id="planner">
+    <div class="section-head">
+      <div class="section-eyebrow"><i class="fas fa-map-location-dot"></i> Storytelling Itinerary</div>
+      <h2 class="heading">AI Mini Tour Planner</h2>
+      <p class="section-sub">Got 2–3 hours? Get a curated cultural mini-tour, an interactive route map, and an auto-assigned verified local guide.</p>
+    </div>
+
+    <div class="planner-card">
+      <div class="planner-input-row">
+        <input type="text" id="tour-location" placeholder="Enter a city or region (e.g., Hyderabad, Odisha, Andhra, Jaipur)">
+        <button type="button" id="plan-btn" class="btn btn-primary">
+          <i class="fas fa-wand-magic-sparkles"></i> Generate Plan
+        </button>
+      </div>
+      <div class="quick-cities">
+        <span>Try:</span>
+        <button type="button" class="chip" data-quick-city="Hyderabad">Hyderabad</button>
+        <button type="button" class="chip" data-quick-city="Odisha">Odisha</button>
+        <button type="button" class="chip" data-quick-city="Andhra Pradesh">Andhra Pradesh</button>
+        <button type="button" class="chip" data-quick-city="Jaipur">Jaipur</button>
+      </div>
+
+      <div id="planner-placeholder" class="planner-placeholder">
+        <i class="fas fa-route" style="font-size:2.8rem;color:#16a34a;margin-bottom:1rem;display:block;"></i>
+        Your 2–3 hour cultural itinerary, route map, and assigned local guide will appear here.
+      </div>
+
+      <div id="planner-output" class="planner-output-grid" style="display:none;">
+        <div class="tour-result" id="tour-result"></div>
+        <div class="map-card">
+          <div id="tour-map"></div>
+          <div class="guide-assign-box">
+            <div>
+              <p style="text-transform:uppercase;font-size:1.1rem;font-weight:600;color:#16a34a;">Assigned Local Guide</p>
+              <h4 id="assigned-guide-name">—</h4>
+              <p id="planner-source"></p>
+            </div>
+            <button type="button" id="book-tour-btn" class="btn btn-primary btn-sm">
+              <i class="fas fa-calendar-check"></i> Book Guide
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Packages Section -->
+  <section class="packages" id="packages">
+    <div class="section-head">
+      <div class="section-eyebrow"><i class="fas fa-suitcase-rolling"></i> Curated Routes</div>
+      <h2 class="heading">Popular Packages</h2>
+      <p class="section-sub">Handcrafted India tour packages enriched with local context and heritage walks.</p>
+    </div>
+    <div class="pkg-grid">
+      <article class="pkg-card">
+        <img src="images/img-1.jpg" alt="Manali Package">
+        <div class="pkg-body">
+          <h3>Manali Package</h3>
+          <p>Explore cedar-scented trails of Old Manali, Vashisht hot springs, and calm Kullu valleys with local Himalayan storytellers.</p>
+          <div class="pkg-price">Rs 5,999 – Rs 8,999</div>
+          <a href="#contact" class="btn btn-sm">Explore Now</a>
+        </div>
+      </article>
+      <article class="pkg-card">
+        <img src="images/img-2.jpg" alt="Goa Package">
+        <div class="pkg-body">
+          <h3>Goa Package</h3>
+          <p>Discover Indo-Portuguese heritage lanes in Fontainhas, coastal water sports, and authentic Konkani cuisine beyond crowded beaches.</p>
+          <div class="pkg-price">Rs 7,999 – Rs 12,999</div>
+          <a href="#contact" class="btn btn-sm">Explore Now</a>
+        </div>
+      </article>
+      <article class="pkg-card">
+        <img src="images/img-3.jpg" alt="Delhi Package">
+        <div class="pkg-body">
+          <h3>Delhi Package</h3>
+          <p>Step through centuries of history at Mehrauli's hidden stepwells, Sufi shrines, lively bazaars, and Mughal gardens.</p>
+          <div class="pkg-price">Rs 2,999 – Rs 8,999</div>
+          <a href="#contact" class="btn btn-sm">Explore Now</a>
+        </div>
+      </article>
+      <article class="pkg-card">
+        <img src="images/img-4.jpg" alt="Jaipur Package">
+        <div class="pkg-body">
+          <h3>Jaipur Package</h3>
+          <p>Experience Rajasthan's forts, palaces, traditional villages, block-printing lanes, camel safaris, and royal Rajasthani storytelling.</p>
+          <div class="pkg-price">Rs 11,999 – Rs 15,999</div>
+          <a href="#contact" class="btn btn-sm">Explore Now</a>
+        </div>
+      </article>
+      <article class="pkg-card">
+        <img src="images/img-5.jpg" alt="Kerala Package">
+        <div class="pkg-body">
+          <h3>Kerala Package</h3>
+          <p>Drift along emerald Alleppey backwaters, below-sea-level Kuttanad villages, coir weaving hamlets, and spice-scented hills.</p>
+          <div class="pkg-price">Rs 4,999 – Rs 9,999</div>
+          <a href="#contact" class="btn btn-sm">Explore Now</a>
+        </div>
+      </article>
+      <article class="pkg-card">
+        <img src="images/img-6.jpg" alt="Darjeeling Package">
+        <div class="pkg-body">
+          <h3>Darjeeling Package</h3>
+          <p>Ride the UNESCO Himalayan Toy Train, watch dawn at Tiger Hill, visit monasteries, and taste first-flush tea at heritage estates.</p>
+          <div class="pkg-price">Rs 20,000 – Rs 25,000</div>
+          <a href="#contact" class="btn btn-sm">Explore Now</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="section-head">
+      <div class="section-eyebrow"><i class="fas fa-envelope-open-text"></i> Get in Touch</div>
+      <h2 class="heading">Contact Us</h2>
+      <p class="section-sub">Questions about custom cultural trails, group tours, or partnering as a local guide?</p>
+    </div>
+    <div class="contact-card">
+      <form id="contact-form">
+        <div class="contact-grid">
+          <div class="field">
+            <label for="c-name">Full Name *</label>
+            <input type="text" id="c-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="c-email">Email Address *</label>
+            <input type="email" id="c-email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="c-phone">Phone Number</label>
+            <input type="tel" id="c-phone" name="phone" placeholder="+91 98765 43210">
+          </div>
+          <div class="field">
+            <label for="c-subject">Subject</label>
+            <input type="text" id="c-subject" name="subject" placeholder="Custom mini-tour inquiry">
+          </div>
+          <div class="field full">
+            <label for="c-message">Message *</label>
+            <textarea id="c-message" name="message" rows="5" placeholder="Tell us about your interests, travel dates, or questions..." required></textarea>
+          </div>
+        </div>
+        <div style="margin-top:2rem;text-align:center;">
+          <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Quick Links</h3>
+        <a href="#home"><i class="fas fa-angle-right"></i> Home</a>
+        <a href="#recommender"><i class="fas fa-angle-right"></i> Smart Finder</a>
+        <a href="#planner"><i class="fas fa-angle-right"></i> AI Planner</a>
+        <a href="#packages"><i class="fas fa-angle-right"></i> Packages</a>
+      </div>
+      <div>
+        <h3>Portals</h3>
+        <a href="auth.html"><i class="fas fa-angle-right"></i> Login / Signup</a>
+        <a href="guide.html"><i class="fas fa-angle-right"></i> Local Guide Portal</a>
+        <a href="admin.html"><i class="fas fa-angle-right"></i> Admin Dashboard</a>
+        <a href="#contact"><i class="fas fa-angle-right"></i> Ask Questions</a>
+      </div>
+      <div>
+        <h3>Project Details</h3>
+        <a href="#"><i class="fas fa-university"></i> JBIET — Dept. of AI&amp;DS</a>
+        <a href="#"><i class="fas fa-calendar"></i> Academic Year 2025–2026</a>
+        <a href="#"><i class="fas fa-location-dot"></i> Hyderabad, Telangana</a>
+      </div>
+      <div>
+        <h3>Team Native Narrative</h3>
+        <a href="#"><i class="fas fa-user"></i> Abdur Raouf Farooqui</a>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span>Native Narrative</span> — AI-Powered Personalized Tourism &amp; Cultural Storytelling Platform
+    </div>
+  </footer>
+
+  <!-- Cultural Story & Feedback Modal -->
+  <div class="modal-backdrop" id="story-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close story"><i class="fas fa-times"></i></button>
+      <img class="modal-hero" id="modal-img" src="images/img-3.jpg" alt="">
+      <div class="modal-body">
+        <h2 id="modal-title"></h2>
+        <p id="modal-meta" style="font-size:1.3rem;color:#15803d;font-weight:600;margin-bottom:1.2rem;"></p>
+
+        <div class="story-block">
+          <h4><i class="fas fa-feather-pointed"></i> Cultural Narrative</h4>
+          <p id="modal-story"></p>
+        </div>
+        <div class="story-block" style="border-left-color:#4f46e5;">
+          <h4 style="color:#4338ca;"><i class="fas fa-landmark"></i> Historical Significance</h4>
+          <p id="modal-history"></p>
+        </div>
+        <div class="story-block" style="border-left-color:#d97706;">
+          <h4 style="color:#b45309;"><i class="fas fa-mug-hot"></i> Local Experience</h4>
+          <p id="modal-experience"></p>
+        </div>
+
+        <button type="button" id="modal-plan-btn" class="btn btn-primary btn-sm">
+          <i class="fas fa-route"></i> Plan a 2–3 Hr Mini-Tour Here
+        </button>
+
+        <div class="feedback-box">
+          <h4 style="font-size:1.6rem;color:#0f241d;">Rate This Destination (Adapts Future Recommendations)</h4>
+          <div class="star-picker" id="star-picker">
+            <button type="button" data-star="1">★</button>
+            <button type="button" data-star="2">★</button>
+            <button type="button" data-star="3">★</button>
+            <button type="button" data-star="4">★</button>
+            <button type="button" data-star="5">★</button>
+          </div>
+          <div class="field" style="margin-bottom:1rem;">
+            <input type="text" id="fb-comment" placeholder="Share a tip or impression (optional)">
+          </div>
+          <button type="button" id="fb-submit-btn" class="btn btn-indigo btn-sm">
+            <i class="fas fa-heart"></i> Submit Feedback
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

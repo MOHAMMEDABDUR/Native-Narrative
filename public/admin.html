@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Native Narrative</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="theme-admin">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <div class="dash-shell">
+    <aside class="sidebar">
+      <div class="sidebar-logo"><i class="fas fa-hiking"></i> AdminPanel</div>
+      <ul class="nav-menu">
+        <li><button class="nav-item active" data-tab="overview"><i class="fas fa-chart-pie"></i> Dashboard</button></li>
+        <li><button class="nav-item" data-tab="destinations"><i class="fas fa-map-marked-alt"></i> Destinations</button></li>
+        <li><button class="nav-item" data-tab="tours"><i class="fas fa-route"></i> Mini-Tours</button></li>
+        <li><button class="nav-item" data-tab="users"><i class="fas fa-users"></i> Users</button></li>
+        <li><button class="nav-item" data-tab="inquiries"><i class="fas fa-envelope"></i> Inquiries</button></li>
+        <li><button class="nav-item" data-tab="analytics"><i class="fas fa-chart-line"></i> Analytics</button></li>
+      </ul>
+      <div class="sidebar-bottom">
+        <a href="index.html" class="side-btn"><i class="fas fa-arrow-left"></i> Back to Main Site</a>
+        <button id="logout-btn" class="side-btn logout"><i class="fas fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-header">
+        <div>
+          <h1 id="admin-page-title">Overview</h1>
+          <p>Manage Native Narrative destinations, cultural stories, mini-tours, guides, and inquiries.</p>
+        </div>
+        <button id="export-csv-btn" class="action-btn"><i class="fas fa-download"></i> Export Tours CSV</button>
+      </header>
+
+      <!-- Overview Tab -->
+      <div id="tab-overview" class="tab-section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-title">Total AI Mini-Tours</div>
+            <div class="stat-value" id="st-plans">0</div>
+            <div class="stat-note">Generated &amp; assigned to guides</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Active Destinations</div>
+            <div class="stat-value" id="st-dests">0</div>
+            <div class="stat-note" id="st-gems">0 hidden gems</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Total Inquiries</div>
+            <div class="stat-value" id="st-inquiries">0</div>
+            <div class="stat-note">Contact form submissions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Revenue (Est.)</div>
+            <div class="stat-value" id="st-revenue">Rs 0</div>
+            <div class="stat-note">Based on booked/completed tours</div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Recent AI Mini-Tours</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Location</th><th>Traveler</th><th>Assigned Guide</th><th>Status</th><th>Date</th></tr>
+              </thead>
+              <tbody id="recent-tours-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Destinations CRUD Tab -->
+      <div id="tab-destinations" class="tab-section">
+        <section class="panel">
+          <div class="panel-head"><h2>Add Destination &amp; Cultural Narrative</h2></div>
+          <form id="add-dest-form">
+            <div class="crud-grid">
+              <div class="form-group"><label>Name *</label><input name="dname" required placeholder="Warangal Pillar Temple"></div>
+              <div class="form-group"><label>City *</label><input name="dcity" required placeholder="Warangal"></div>
+              <div class="form-group"><label>State *</label><input name="dstate" required placeholder="Telangana"></div>
+              <div class="form-group">
+                <label>Category</label>
+                <select name="dcategory">
+                  <option value="heritage">Heritage</option>
+                  <option value="culture">Culture</option>
+                  <option value="nature">Nature</option>
+                  <option value="adventure">Adventure</option>
+                  <option value="beach">Beach</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Budget Level</label>
+                <select name="dbudget">
+                  <option value="budget">Budget</option>
+                  <option value="moderate" selected>Moderate</option>
+                  <option value="luxury">Luxury</option>
+                </select>
+              </div>
+              <div class="form-group" style="display:flex;align-items:center;gap:0.6rem;padding-top:1.5rem;">
+                <input type="checkbox" name="dgem" id="dgem" style="width:auto;" checked>
+                <label for="dgem" style="margin:0;">Mark as Hidden Gem</label>
+              </div>
+              <div class="form-group full"><label>Short Description *</label><input name="ddesc" required placeholder="Brief summary shown on recommendation cards"></div>
+              <div class="form-group full"><label>Cultural Story *</label><textarea name="dstory" rows="3" required placeholder="Historical and cultural narrative..."></textarea></div>
+            </div>
+            <button type="submit" class="action-btn emerald"><i class="fas fa-plus"></i> Add Destination</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Destination Catalog</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Location</th><th>Category</th><th>Type</th><th>Rating</th><th>Action</th></tr>
+              </thead>
+              <tbody id="admin-dest-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tours Tab -->
+      <div id="tab-tours" class="tab-section">
+        <section class="panel">
+          <div class="panel-head"><h2>All Generated &amp; Booked Mini-Tours</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Location</th><th>Traveler</th><th>Assigned Guide</th><th>Status</th><th>Date</th></tr>
+              </thead>
+              <tbody id="all-tours-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Users Tab -->
+      <div id="tab-users" class="tab-section">
+        <section class="panel">
+          <div class="panel-head"><h2>Registered Travelers, Guides &amp; Admins</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Interests</th></tr></thead>
+              <tbody id="admin-users-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Inquiries Tab -->
+      <div id="tab-inquiries" class="tab-section">
+        <section class="panel">
+          <div class="panel-head"><h2>Contact Inquiries</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th></tr></thead>
+              <tbody id="admin-contacts-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Analytics Tab -->
+      <div id="tab-analytics" class="tab-section">
+        <section class="panel">
+          <div class="panel-head"><h2>Destinations by Category</h2></div>
+          <div id="analytics-bars"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

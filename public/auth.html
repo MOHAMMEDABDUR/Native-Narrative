@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authenticate — Native Narrative</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="theme-auth">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Home</a>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <h1><i class="fas fa-hiking"></i> Authenticate</h1>
+        <p id="auth-subtitle">Sign in to your account</p>
+      </div>
+
+      <div id="auth-alert" class="alert-msg"></div>
+
+      <form id="auth-form">
+        <div id="signup-fields" style="display:none;">
+          <div class="form-group">
+            <label for="auth-name">Full Name</label>
+            <input type="text" id="auth-name" placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="auth-role">Account Role</label>
+            <select id="auth-role">
+              <option value="user">Traveler</option>
+              <option value="guide">Local Guide</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="grad-btn">Sign In</button>
+      </form>
+
+      <div class="auth-switch">
+        <span id="auth-switch-text">Don't have an account?</span>
+        <button type="button" id="auth-switch-btn">Sign Up</button>
+      </div>
+
+      <div class="demo-creds">
+        <strong>Seeded Demo Accounts</strong> (click to autofill):
+        <div class="demo-creds-btns">
+          <button type="button" class="mini-pill" data-demo-email="alice@example.com" data-demo-pass="user123">Traveler (Alice)</button>
+          <button type="button" class="mini-pill" data-demo-email="zubair@tour.com" data-demo-pass="guide123">Guide (Zubair)</button>
+          <button type="button" class="mini-pill" data-demo-email="satya@tour.com" data-demo-pass="guide123">Guide (Satya)</button>
+          <button type="button" class="mini-pill" data-demo-email="admin@nativenarrative.com" data-demo-pass="admin123">Admin</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
